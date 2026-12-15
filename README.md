@@ -1,5 +1,7 @@
 # Digital service disruption in routine NHS statistics
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25217127.svg)](https://doi.org/10.5281/zenodo.25217127)
+
 Analysis code for a controlled case study of two cyber incidents in the English NHS:
 the attack on the main clinical system of Wirral University Teaching Hospital
 (25 November 2024) and the attack on the Synnovis pathology partnership serving
@@ -62,4 +64,6 @@ Code: MIT (see `LICENSE`). Derived data in `out/`: Open Government Licence v3.0.
 
 ## Citation
 
-See `CITATION.cff`. The archived release is on Zenodo (DOI in `CITATION.cff`).
+Lawson McLean A. Digital service disruption in routine NHS statistics: analysis code (v1.0.0). Zenodo; 2026. https://doi.org/10.5281/zenodo.25217127
+
+The concept DOI https://doi.org/10.5281/zenodo.25217126 resolves to the latest version. See also `CITATION.cff`.

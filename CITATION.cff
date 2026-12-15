@@ -10,6 +10,11 @@ authors:
 license: MIT
 repository-code: "https://github.com/rnmcln/nhs-digital-disruption"
 version: "1.0.0"
+doi: "10.5281/zenodo.25217127"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25217126"
+    description: "Concept DOI (all versions)"
 date-released: "2026-12-15"
 keywords:
   - synthetic control
