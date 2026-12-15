@@ -21,6 +21,7 @@ python3 -W ignore -c "from results import wirral, eventstudy_tables, randinf_tab
 python3 -W ignore -c "from results2 import break_table, residuals, modality_table, pretrend_and_scale, leaveout_and_placebos, robustness_A1, wirral_fds, static_count_model; break_table(); residuals(); modality_table(); pretrend_and_scale(); leaveout_and_placebos(); robustness_A1(); wirral_fds(); static_count_model()"
 python3 -W ignore extensions.py
 python3 -W ignore dependency.py
+python3 -W ignore derived.py
 
 echo "== figures"
 python3 -W ignore make_figures.py

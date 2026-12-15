@@ -9,8 +9,8 @@ authors:
     affiliation: "Department of Neurosurgery, Jena University Hospital, Friedrich Schiller University Jena"
 license: MIT
 repository-code: "https://github.com/rnmcln/nhs-digital-disruption"
-version: "1.0.0"
-doi: "10.5281/zenodo.25217127"
+version: "1.0.1"
+doi: "10.5281/zenodo.25217126"
 identifiers:
   - type: doi
     value: "10.5281/zenodo.25217126"

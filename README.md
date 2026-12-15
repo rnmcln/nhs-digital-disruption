@@ -1,6 +1,6 @@
 # Digital service disruption in routine NHS statistics
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25217127.svg)](https://doi.org/10.5281/zenodo.25217127)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25217126.svg)](https://doi.org/10.5281/zenodo.25217126)
 
 Analysis code for a controlled case study of two cyber incidents in the English NHS:
 the attack on the main clinical system of Wirral University Teaching Hospital
@@ -25,7 +25,7 @@ The manuscript is not part of this repository.
 | `eventstudy.py` | two-way fixed-effects event study (reference implementation) |
 | `fastes.py` | within-transformed event study and exhaustive randomisation inference |
 | `countmodels.py`, `dependency.py` | negative binomial summaries of cancer pathway counts |
-| `results.py`, `results2.py`, `extensions.py` | regenerate every reported quantity into `out/results_*.csv` |
+| `results.py`, `results2.py`, `extensions.py`, `derived.py` | regenerate every reported quantity into `out/results_*.csv` |
 | `make_figures.py`, `plotstyle.py` | figures |
 | `run_all.sh` | full pipeline |
 | `out/` | constructed panels, source manifest, ICB map and result tables |
@@ -64,6 +64,6 @@ Code: MIT (see `LICENSE`). Derived data in `out/`: Open Government Licence v3.0.
 
 ## Citation
 
-Lawson McLean A. Digital service disruption in routine NHS statistics: analysis code (v1.0.0). Zenodo; 2026. https://doi.org/10.5281/zenodo.25217127
+Lawson McLean A. Digital service disruption in routine NHS statistics: analysis code. Zenodo; 2026. https://doi.org/10.5281/zenodo.25217126
 
-The concept DOI https://doi.org/10.5281/zenodo.25217126 resolves to the latest version. See also `CITATION.cff`.
+This concept DOI resolves to the latest version; each release also has its own version DOI on Zenodo. See also `CITATION.cff`.
