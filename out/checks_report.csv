@@ -1,0 +1,9 @@
+check,description,passed,detail
+C1,C_999 equals sum of treatment functions,True,max abs difference 0; 22193 provider-months
+C2,week bands plus unknown clock start equal Total All; sub-bands within total,True,max abs difference 0; rows with sub-band above total 0
+C3,"national incomplete pathways, March 2024",True,"7,568,737 against 7,568,737"
+C4,commissioner rows sum to provider totals (exposed trusts and Wirral),True,max abs difference 0; 192 provider-months
+C5,analysis panel equals C_999 rows,True,max abs difference 0; unmatched 0
+C6,DM01 TOTAL row equals sum of tests; provider panel equals that sum,True,max abs differences 0 and 0; unmatched 0
+C7,manifest digests well formed and unique; cached files match,True,"175 files; 0 cached files checked, 0 mismatched"
+C8,WLMDS provider totals agree with RTT incomplete pathways,True,monthly median ratio 1.000 to 1.006 over 24 months

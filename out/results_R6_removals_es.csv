@@ -1,0 +1,5 @@
+outcome,scope,reference,providers,statistic,estimate,p_two,p_lower,n_groups,null_median,null_p2_5,null_p97_5,rank_from_lowest
+removals_pct,all treatment functions,donor-only,138,12,-0.26,0.9402,0.4701,9133,-0.19,-2.72,2.32,4294
+removals_pct,all treatment functions,donor-only,138,avg,-0.57,0.6179,0.309,9133,-0.2,-1.95,1.66,2822
+removals_pct,named treatment functions,donor-only,137,12,0.08,0.5805,0.7099,9133,-0.5,-3.09,1.93,6484
+removals_pct,named treatment functions,donor-only,137,avg,-0.43,0.9109,0.4554,9133,-0.34,-2.13,1.57,4160

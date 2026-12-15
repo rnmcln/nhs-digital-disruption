@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this code or the derived panels, please cite the archived release."
-title: "Digital service disruption in routine NHS statistics: analysis code"
+title: "Routine NHS indicators during two cyber disruptions: analysis code and derived panels"
 type: software
 authors:
   - family-names: "Lawson McLean"
@@ -9,12 +9,11 @@ authors:
     affiliation: "Department of Neurosurgery, Jena University Hospital, Friedrich Schiller University Jena"
 license: MIT
 repository-code: "https://github.com/rnmcln/nhs-digital-disruption"
-version: "1.0.1"
-doi: "10.5281/zenodo.25217126"
 identifiers:
   - type: doi
     value: "10.5281/zenodo.25217126"
     description: "Concept DOI (all versions)"
+version: "2.0.0"
 date-released: "2026-12-15"
 keywords:
   - synthetic control
@@ -22,4 +21,5 @@ keywords:
   - NHS
   - cyber incident
   - referral to treatment
-  - diagnostic activity
+  - electronic patient record
+  - routine statistics

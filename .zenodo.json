@@ -1,7 +1,8 @@
 {
-  "title": "Digital service disruption in routine NHS statistics: analysis code",
+  "title": "Routine NHS indicators during two cyber disruptions: analysis code and derived panels",
   "upload_type": "software",
-  "description": "Analysis code and derived trust-month panels for a controlled case study of two cyber incidents in the English NHS (Wirral University Teaching Hospital, November 2024; Synnovis pathology partnership, June 2024). Inputs are open NHS England statistics (RTT, DM01, cancer waiting times) and NHS Organisation Data Service reference data, used under the Open Government Licence v3.0. A SHA-256 manifest pins every source file.",
+  "version": "2.0.0",
+  "description": "Analysis code and derived provider-month panels for a study of routinely published NHS England statistics around two cyber incidents (Wirral University Teaching Hospital, November 2024; Synnovis pathology partnership, June 2024). Inputs are open NHS England statistics (RTT including original releases and treatment-function detail, DM01 by test, cancer waiting times, Waiting List Minimum Data Set summaries, weekly incident management information) and NHS Organisation Data Service reference data, used under the Open Government Licence v3.0. A SHA-256 manifest pins every source file.",
   "creators": [
     {
       "name": "Lawson McLean, Aaron",
@@ -10,6 +11,14 @@
     }
   ],
   "license": "MIT",
-  "keywords": ["synthetic control", "randomisation inference", "NHS", "cyber incident", "referral to treatment", "diagnostic activity"],
+  "keywords": [
+    "synthetic control",
+    "randomisation inference",
+    "NHS",
+    "cyber incident",
+    "referral to treatment",
+    "electronic patient record",
+    "routine statistics"
+  ],
   "access_right": "open"
 }

@@ -1,7 +1,7 @@
 variation,donors,acute_gap,p,rmspe_ratio
-"donor threshold 1,250 tests",134,-11567,0.0156,
-main specification,120,-11594,0.0175,
-"donor threshold 5,000 tests",111,-11651,0.019,
-first differences,120,-1055,0.2373,
-"backdated placebo, Nov 2023",120,65,0.9386,0.66
-"backdated placebo, May 2024",120,-3594,0.2544,2.45
+"donor threshold 1,250 tests",135,-11552,0.0155,
+main specification,121,-11573,0.0174,
+"donor threshold 5,000 tests",112,-11621,0.0189,
+first differences,121,-1055,0.2353,
+"backdated placebo, Nov 2023",121,104,0.9391,0.66
+"backdated placebo, May 2024",121,-3541,0.2609,2.42

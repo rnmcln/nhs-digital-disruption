@@ -1,0 +1,21 @@
+outcome,window,estimate,scale,reference,n_groups,p_two,null_p2_5,null_p97_5,pre_rmspe_pct
+FDS completions,Jun to Nov 2024,0.87,% of synthetic,unique triplets,52455,0.6575,-6.75,4.97,7.6 / 8.5 / 1.4
+FDS completions,Jun 2024 to Mar 2026,2.71,% of synthetic,unique triplets,52455,0.2009,-7.91,6.49,7.6 / 8.5 / 1.4
+FDS completions,Jun to Nov 2024,0.87,% of synthetic,"refitted sample, members excluded from each other (seed 20240603)",300,0.5449,-7.12,5.35,
+FDS completions,Jun 2024 to Mar 2026,2.71,% of synthetic,"refitted sample, members excluded from each other (seed 20240603)",300,0.1993,-8.4,6.73,
+within 28 days,Jun to Nov 2024,-1.01,% of synthetic,unique triplets,53270,0.9194,-8.73,7.39,8.2 / 13.5 / 2.7
+within 28 days,Jun 2024 to Mar 2026,-0.03,% of synthetic,unique triplets,53270,0.6567,-12.74,8.62,8.2 / 13.5 / 2.7
+within 28 days,Jun to Nov 2024,-1.01,% of synthetic,"refitted sample, members excluded from each other (seed 20240603)",300,0.9701,-8.47,7.6,
+within 28 days,Jun 2024 to Mar 2026,-0.03,% of synthetic,"refitted sample, members excluded from each other (seed 20240603)",300,0.5382,-14.28,8.93,
+after 28 days,Jun to Nov 2024,-0.68,% of synthetic,unique triplets,20811,0.9248,-21.16,26.39,14.5 / 14.8 / 6.5
+after 28 days,Jun 2024 to Mar 2026,-1.64,% of synthetic,unique triplets,20811,0.8768,-20.08,29.66,14.5 / 14.8 / 6.5
+after 28 days,Jun to Nov 2024,-0.68,% of synthetic,"refitted sample, members excluded from each other (seed 20240603)",300,0.9236,-21.04,27.09,
+after 28 days,Jun 2024 to Mar 2026,-1.64,% of synthetic,"refitted sample, members excluded from each other (seed 20240603)",300,0.9568,-19.99,31.06,
+percentage within 28 days,Jun to Nov 2024,0.07,percentage points,unique triplets,234136,0.7328,-5.27,3.69,4.3 / 6.5 / 2.3
+percentage within 28 days,Jun 2024 to Mar 2026,0.71,percentage points,unique triplets,234136,0.6467,-4.53,3.56,4.3 / 6.5 / 2.3
+percentage within 28 days,Jun to Nov 2024,0.07,percentage points,"refitted sample, members excluded from each other (seed 20240603)",300,0.8306,-5.78,3.25,
+percentage within 28 days,Jun 2024 to Mar 2026,0.71,percentage points,"refitted sample, members excluded from each other (seed 20240603)",300,0.7043,-4.46,3.19,
+urgent suspected cancer referrals,Jun to Nov 2024,-0.23,% of synthetic,unique triplets,40493,0.9436,-6.03,5.14,6.1 / 6.8 / 3.1
+urgent suspected cancer referrals,Jun 2024 to Mar 2026,0.77,% of synthetic,unique triplets,40493,0.5723,-7.11,4.71,6.1 / 6.8 / 3.1
+urgent suspected cancer referrals,Jun to Nov 2024,-0.23,% of synthetic,"refitted sample, members excluded from each other (seed 20240603)",300,0.8638,-6.09,5.33,
+urgent suspected cancer referrals,Jun 2024 to Mar 2026,0.77,% of synthetic,"refitted sample, members excluded from each other (seed 20240603)",300,0.6379,-6.65,4.99,

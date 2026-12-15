@@ -57,7 +57,7 @@ def build():
 
     core = d[d.Cancer_Type.isin(['ALL CANCERS', CNS])
              & d.Standard_or_Item.isin({'FDS', '62D', 'Urgent Suspected Cancer referral'})]
-    (core.groupby(['date', 'Org_Code', 'Org_Name', 'Standard_or_Item', 'Cancer_Type'],
+    (core.groupby(['date', 'Org_Code', 'Org_Name', 'Standard_or_Item', 'Cancer_Type'], dropna=False,
                   as_index=False)[['Total', 'Within']].sum()
      .to_csv('out/cwt_panel.csv', index=False))
 

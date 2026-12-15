@@ -1,0 +1,11 @@
+period,unit,opening_stock,closing_stock,change_pct,starts_pct,admitted_stops_pct,nonadmitted_stops_pct,removals_pct,months
+Jun 2024 to Aug 2025,RJ1,138621,112391,-18.92,291.16,-49.81,-199.02,-61.25,15
+Jun 2024 to Aug 2025,RJZ,100081,79638,-20.43,319.36,-65.66,-230.72,-43.4,15
+Jun 2024 to Aug 2025,RJ2,68361,53550,-21.67,287.8,-21.93,-205.74,-81.79,15
+Jun 2024 to Aug 2025,exposed (sum),307063,245579,-20.02,299.6,-48.77,-210.85,-60.0,15
+Jun 2024 to Aug 2025,comparators (sum),6115862,5982654,-2.18,338.6,-55.44,-232.98,-52.36,15
+Mar 2023 to May 2024 (pre-incident),RJ1,98838,138621,40.25,416.3,-57.49,-266.4,-52.16,15
+Mar 2023 to May 2024 (pre-incident),RJZ,80919,100081,23.68,415.66,-55.81,-295.56,-40.61,15
+Mar 2023 to May 2024 (pre-incident),RJ2,64619,68361,5.79,321.79,-28.77,-202.1,-85.14,15
+Mar 2023 to May 2024 (pre-incident),exposed (sum),244376,307063,25.65,391.1,-49.34,-259.05,-57.06,15
+Mar 2023 to May 2024 (pre-incident),comparators (sum),5747055,6115862,6.42,357.11,-54.82,-240.73,-55.14,15

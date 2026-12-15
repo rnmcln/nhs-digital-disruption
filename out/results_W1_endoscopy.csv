@@ -1,0 +1,21 @@
+specification,window,donors,reference_units,gap,gap_pct,p_abs,p_equal_tailed,pre_rmspe,pre_rmspe_pct
+all tests (main),Nov to Dec 2024,121,114,-6334,-24.5,0.0087,0.0174,373,3.0
+all tests (main),Nov 2024 to Mar 2025,121,114,-11573,-17.4,0.0174,0.0174,373,3.0
+all tests (main),Apr to Jul 2025,121,114,5662,10.3,0.1913,0.1913,373,3.0
+all tests (main),Nov 2024 to Jul 2025,121,114,-5911,-4.9,0.3565,0.4522,373,3.0
+all tests (main),Dec 2024 alone,121,114,-2050,-16.7,0.0174,0.0348,373,3.0
+gastroscopy and colonoscopy removed,Nov to Dec 2024,121,113,-4820,-20.1,0.0088,0.0175,335,2.9
+gastroscopy and colonoscopy removed,Nov 2024 to Mar 2025,121,113,-7058,-11.4,0.0263,0.0351,335,2.9
+gastroscopy and colonoscopy removed,Apr to Jul 2025,121,113,7329,14.2,0.0702,0.0877,335,2.9
+gastroscopy and colonoscopy removed,Nov 2024 to Jul 2025,121,113,271,0.2,0.9561,0.807,335,2.9
+gastroscopy and colonoscopy removed,Dec 2024 alone,121,113,-1509,-13.1,0.0439,0.0526,335,2.9
+all three endoscopy tests removed,Nov to Dec 2024,121,113,-4672,-19.6,0.0088,0.0175,327,2.8
+all three endoscopy tests removed,Nov 2024 to Mar 2025,121,113,-6608,-10.8,0.0263,0.0351,327,2.8
+all three endoscopy tests removed,Apr to Jul 2025,121,113,7498,14.7,0.0702,0.0877,327,2.8
+all three endoscopy tests removed,Nov 2024 to Jul 2025,121,113,889,0.8,0.8596,0.7193,327,2.8
+all three endoscopy tests removed,Dec 2024 alone,121,113,-1464,-12.8,0.0439,0.0526,327,2.8
+endoscopy and cystoscopy removed,Nov to Dec 2024,121,113,-4499,-19.0,0.0088,0.0175,327,2.9
+endoscopy and cystoscopy removed,Nov 2024 to Mar 2025,121,113,-5965,-9.9,0.0439,0.0702,327,2.9
+endoscopy and cystoscopy removed,Apr to Jul 2025,121,113,7614,15.1,0.0702,0.0877,327,2.9
+endoscopy and cystoscopy removed,Nov 2024 to Jul 2025,121,113,1649,1.5,0.7632,0.6316,327,2.9
+endoscopy and cystoscopy removed,Dec 2024 alone,121,113,-1380,-12.2,0.0526,0.0526,327,2.9

@@ -1,0 +1,3 @@
+outcome,reference,specification,providers,assignments,statistic,estimate,p_two,p_lower,n_groups,null_median,null_p2_5,null_p97_5,rank_from_lowest
+waiting_list,donor-only,"post-Epic trend, Nov 2023 to May 2024",138,12218,12,-14.75,0.1329,0.0665,9133,-5.38,-17.15,6.25,607
+waiting_list,donor-only,full pre-period trend with October 2023 step,138,12218,12,-16.96,0.1841,0.0921,9133,-2.46,-23.39,19.86,841

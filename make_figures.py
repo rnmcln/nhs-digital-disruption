@@ -149,70 +149,152 @@ def figure1(keep=False):
 
 # ----------------------------------------------------------------------------- Figure 2
 
+EPIC = pd.Timestamp('2023-10-01')
+STAB = pd.Timestamp('2024-09-01')     # GSTT/KCH stabilisation phase closed (auditor's report)
+
+
+def milestone(ax, when, label, y, ha='left', dx=8):
+    vline(ax, when)
+    ax.text(pd.Timestamp(when) + pd.Timedelta(days=dx if ha == 'left' else -dx), y, label,
+            color=GREY, ha=ha, va='top', fontsize=6.5)
+
+
 def figure2(keep=False):
-    Y, donors = fds_matrix()
-    pre = np.where(Y.index < EV_S)[0]
-    post = np.where(Y.index >= EV_S)[0]
-    fds = {}
+    mi = pd.read_csv('out/synnovis_weekly_mi.csv', parse_dates=['week_start'])
+    g = load_rtt()
+    a = g[(g.specialty == 'all') & g['Provider Org Code'].isin(TREATED)]
+    st = a.pivot_table(index='date', columns='Provider Org Code', values='waiting_list').sort_index()
+    es = b3_table('waiting_list')
+    null = pd.read_csv('out/results_R1_null_donor_only.csv').pct.to_numpy()
+    net = pd.read_csv('out/results_R4_network_groups.csv').pct.to_numpy()
+    ri = pd.read_csv('out/results_R1_rtt_inference.csv')
+    obs = float(ri[(ri.outcome == 'waiting_list') & (ri.statistic == '12')].estimate.iloc[0])
+
+    fig, ax = plt.subplots(2, 2, figsize=(FULL, 122 * MM))
+    A = ax[0, 0]
+    x = mi.week_start + pd.Timedelta(days=3)
+    A.bar(x, mi.hospital_outpatient_appointments_postponed / 1000, width=5, color=LIGHT, lw=0)
+    A.plot(x, mi.elective_procedures_postponed / 1000, 'o-', color=INK, ms=2.2, lw=0.8)
+    A.set_ylabel('Postponements per week (thousands)')
+    A.set_ylim(0, 1.7)
+    A.text(pd.Timestamp('2024-07-08'), 1.62, 'Outpatient appointments (bars)', color=GREY, va='top')
+    A.text(pd.Timestamp('2024-08-22'), 0.1, 'Elective procedures (line)', color=INK, va='bottom')
+    cap = mi.dropna(subset=['pathology_capacity_pct_of_normal'])
+    A.set_xlim(pd.Timestamp('2024-05-30'), pd.Timestamp('2024-09-25'))
+    full = cap[cap.pathology_capacity_pct_of_normal >= 100].week_start.min()
+    vline(A, full)
+    A.text(full + pd.Timedelta(days=2), 1.2, 'Pathology at\nnormal capacity', color=GREY, va='top', fontsize=6.5)
+    import matplotlib.dates as mdates
+    A.xaxis.set_major_locator(mdates.MonthLocator())
+    A.xaxis.set_major_formatter(mdates.DateFormatter('%b %Y'))
+
+    B = ax[0, 1]
+    sty = {'RJ1': (INK, '-'), 'RJZ': (ACCENT, '-'), 'RJ2': (GREY, (0, (3, 1.5)))}
     for t in TREATED:
-        r = scm_unit(Y[donors + [t]], t, donors, pre, post)
-        fds[t] = pd.Series(100 * r['gap'] / r['synthetic'], index=Y.index)
-    r = randomisation('waiting_list', tol=0.35)
-    null = 100 * (np.exp(r['null_raw']) - 1)
-    obs = 100 * (np.exp(r['observed_raw']) - 1)
+        B.plot(st.index, st[t] / 1000, color=sty[t][0], ls=sty[t][1], lw=0.8)
+        B.text(st.index[-1] + pd.Timedelta(days=25), st[t].iloc[-1] / 1000, NAMES[t].replace(' and ', ' & '),
+               color=sty[t][0], va='center', fontsize=6.5)
+    B.set_ylim(40, 160)
+    B.set_ylabel('Incomplete pathways (thousands)')
+    milestone(B, EPIC, 'Epic', 150, ha='right')
+    milestone(B, EV_S, 'Synnovis', 158, ha='right')
+    milestone(B, STAB, 'Stabilisation closed', 158)
+    B.set_xlim(pd.Timestamp('2022-04-01'), pd.Timestamp('2026-04-01'))
+    years(B)
 
-    fig, ax = plt.subplots(2, 2, figsize=(FULL, 118 * MM))
-    a = ax[0, 0]
-    styles = {'RJ1': (GREY, '-'), 'RJZ': (GREY, (0, (3, 1.5))), 'RJ2': (INK, '-')}
-    for t in TREATED:
-        a.plot(fds[t].index, fds[t].values, color=styles[t][0], ls=styles[t][1], lw=0.7)
-    zero(a)
-    vline(a, EV_S)
-    a.set_ylim(-35, 48)
-    a.set_ylabel('Gap from synthetic control (%)')
-    years(a)
-    a.text(pd.Timestamp('2022-05-01'), 42, "Guy's and St Thomas' (solid grey)", color=GREY)
-    a.text(pd.Timestamp('2022-05-01'), 35, "King's College (dashed grey)", color=GREY)
-    a.text(pd.Timestamp('2022-05-01'), 28, 'Lewisham and Greenwich (black)', color=INK)
+    es_panel(ax[1, 0], es, (-25, 8), 'Incomplete pathways vs comparators (%)')
 
-    es_panel(ax[0, 1], b3_table('new_rtt_periods'), (-25, 25), 'New RTT periods (%)')
-    es_panel(ax[1, 0], b3_table('waiting_list'), (-25, 10), 'Incomplete pathways (%)')
-
-    d = ax[1, 1]
-    bins = np.arange(-40, 41, 2)
-    d.hist(null, bins=bins, color=LIGHT, edgecolor='white', linewidth=0.3)
-    d.axvline(obs, color=ACCENT, lw=1.0)
-    d.set_xlim(-50, 40)
-    d.set_xlabel('Twelve-month estimate, incomplete pathways (%)')
-    d.set_ylabel('Placebo groups')
-    top = d.get_ylim()[1]
-    d.text(obs - 1.5, top * 0.92, f'Exposed trusts\n{obs:.1f}%', color=ACCENT, ha='right', va='top')
-    d.text(12, top * 0.92, f'{r["n_placebo"]:,} placebo groups\nmedian {np.median(null):.1f}%',
+    D = ax[1, 1]
+    bins = np.arange(-30, 52, 2)
+    D.hist(null, bins=bins, color=LIGHT, edgecolor='white', linewidth=0.3)
+    top = D.get_ylim()[1]
+    D.plot(net, np.full(len(net), -0.05 * top), '|', color=GREY, ms=4, mew=0.4, clip_on=False)
+    D.axvline(obs, color=ACCENT, lw=1.0)
+    D.set_ylim(-0.1 * top, top)
+    D.spines['left'].set_bounds(0, top)
+    D.set_xlim(-42, 52)
+    D.set_xlabel('Twelve-month estimate, incomplete pathways (%)')
+    D.set_ylabel('Placebo groups')
+    D.text(obs - 1.5, top * 0.95, f'Exposed trusts\n{obs:.1f}%', color=ACCENT, ha='right', va='top')
+    D.text(10, top * 0.95, f'{len(null):,} size-matched groups\n(bars)\n{len(net)} network groups (ticks)',
            color=GREY, va='top')
-
     for axx, l in zip(ax.flat, 'abcd'):
         letter(axx, l)
-    fig.subplots_adjust(hspace=0.48, wspace=0.34)
+    fig.subplots_adjust(hspace=0.5, wspace=0.42)
     return save(fig, 'fig2_supplier', keep)
 
 
 # ----------------------------------------------------------------------------- Figure 3
 
 def figure3(keep=False):
-    fig, ax = plt.subplots(2, 2, figsize=(FULL, 118 * MM), sharex=True)
-    spec = [('within_18wk', 'Waiting up to 18 weeks (%)', (-40, 25)),
-            ('over_18wk', 'Waiting over 18 weeks (%)', (-40, 25)),
-            ('stops_admitted', 'Admitted clock stops (%)', (-45, 120)),
-            ('stops_nonadmitted', 'Non-admitted clock stops (%)', (-45, 120))]
-    for axx, (o, lab, yl) in zip(ax.flat, spec):
-        es_panel(axx, e3_table(o), yl, lab)
-    for axx in ax[0]:
-        axx.set_xlabel('')
-        axx.tick_params(labelbottom=True)
-    for axx, l in zip(ax.flat, 'abcd'):
-        letter(axx, l)
-    fig.subplots_adjust(hspace=0.30, wspace=0.34)
-    return save(fig, 'fig3_composition', keep)
+    m = pd.read_csv('out/results_R6_removals_monthly.csv', parse_dates=['date']).set_index('date')
+    m = m.loc['2022-06-01':]
+    r = m.rolling(3).mean().loc['2022-08-01':]
+    dec = pd.read_csv('out/results_R6_decomposition.csv')
+    fig = plt.figure(figsize=(FULL, 64 * MM))
+    A = fig.add_axes([0.07, 0.17, 0.40, 0.75])
+    A.fill_between(r.index, r.comp_p10, r.comp_p90, color=FAINT, lw=0)
+    A.plot(r.index, r.comp_median, color=GREY, lw=0.6)
+    sty = {'RJ1': (INK, '-'), 'RJZ': (ACCENT, '-'), 'RJ2': (GREY, (0, (3, 1.5)))}
+    for t in TREATED:
+        A.plot(r.index, r[t], color=sty[t][0], ls=sty[t][1], lw=0.8)
+    zero(A)
+    vline(A, EPIC); vline(A, EV_S)
+    A.set_ylabel('Derived removals, % of opening stock\n(three-month mean)')
+    A.set_ylim(-8, 16)
+    A.text(pd.Timestamp('2022-09-01'), 15, 'Comparators: median and 10th to 90th centile', color=GREY, va='top', fontsize=6.5)
+    for t, yy in zip(TREATED, [13.2, 11.6, 10.0]):
+        A.plot([pd.Timestamp('2022-09-01'), pd.Timestamp('2022-11-15')], [yy, yy], color=sty[t][0], ls=sty[t][1], lw=0.8)
+        A.text(pd.Timestamp('2022-12-01'), yy, NAMES[t], color=sty[t][0], va='center', fontsize=6.5)
+    years(A)
+
+    B = fig.add_axes([0.62, 0.17, 0.36, 0.75])
+    p = dec[dec.period.str.startswith('Jun 2024')].set_index('unit')
+    order = ['comparators (sum)', 'exposed (sum)', 'RJ1', 'RJZ', 'RJ2']
+    lab = {'comparators (sum)': 'Comparators', 'exposed (sum)': 'Exposed trusts', 'RJ1': NAMES['RJ1'],
+           'RJZ': NAMES['RJZ'], 'RJ2': NAMES['RJ2']}
+    comps = [('starts_pct', 'Clock starts', INK), ('admitted_stops_pct', 'Admitted stops', GREY),
+             ('nonadmitted_stops_pct', 'Non-admitted stops', LIGHT), ('removals_pct', 'Removals', ACCENT)]
+    for i, u in enumerate(order):
+        y = len(order) - 1 - i
+        neg = 0
+        for col, name, c in comps:
+            v = p.loc[u, col]
+            if v >= 0:
+                B.barh(y, v, left=0, height=0.55, color=c, lw=0)
+            else:
+                B.barh(y, v, left=neg, height=0.55, color=c, lw=0)
+                neg += v
+        B.plot(p.loc[u, 'change_pct'], y, 'D', ms=3.2, mfc='white', mec=INK, mew=0.7, zorder=4)
+        B.text(345, y, f'{p.loc[u, "change_pct"]:+.1f}%', va='center', fontsize=6.5, color=INK)
+    B.set_yticks(range(len(order)))
+    B.set_yticklabels([lab[u] for u in order[::-1]])
+    B.axvline(0, color=GREY, lw=0.4)
+    B.set_xlim(-380, 390)
+    B.set_xlabel('June 2024 to August 2025, % of May 2024 stock')
+    B.spines['left'].set_visible(False)
+    B.tick_params(axis='y', length=0)
+    xs = -375
+    for (col, name, c), yy in zip(comps, [5.05, 4.75, 4.45, 4.15]):
+        pass
+    top = p.loc['comparators (sum)']
+    neg = 0
+    for col, name, c in comps:
+        v = top[col]
+        if v >= 0:
+            xm = v / 2
+        else:
+            xm = neg + v / 2
+            neg += v
+        lab_ = {'Clock starts': 'Starts', 'Admitted stops': 'Admitted', 'Non-admitted stops': 'Non-admitted',
+                'Removals': 'Removals'}[name]
+        col_t = '#8C8C8C' if c == LIGHT else c
+        pos = {'Starts': (xm, 4.62, 'center'), 'Admitted': (-6, 4.95, 'right'), 'Non-admitted': (xm, 4.62, 'center'),
+               'Removals': (xm + 25, 4.95, 'right')}[lab_]
+        B.text(pos[0], pos[1], lab_, color=col_t, ha=pos[2], va='bottom', fontsize=6.5)
+    B.set_ylim(-0.5, 5.3)
+    letter(A, 'a', dx=-0.16); letter(B, 'b', dx=-0.42)
+    return save(fig, 'fig3_stockflow', keep)
 
 
 # ----------------------------------------------------------------------------- Supplement
@@ -336,7 +418,108 @@ def figureS5(keep=False):
     return save(fig, 'figS5_wirral_rtt', keep)
 
 
-ALL = [figure1, figure2, figure3, figureS1, figureS2, figureS3, figureS4, figureS5]
+
+def figureS6(keep=False):
+    fig, ax = plt.subplots(2, 2, figsize=(FULL, 118 * MM), sharex=True)
+    spec = [('within_18wk', 'Waiting up to 18 weeks (%)', (-40, 25)),
+            ('over_18wk', 'Waiting over 18 weeks (%)', (-40, 25)),
+            ('stops_admitted', 'Admitted clock stops (%)', (-45, 120)),
+            ('stops_nonadmitted', 'Non-admitted clock stops (%)', (-45, 120))]
+    for axx, (o, lab, yl) in zip(ax.flat, spec):
+        es_panel(axx, e3_table(o), yl, lab)
+    for axx in ax[0]:
+        axx.set_xlabel('')
+        axx.tick_params(labelbottom=True)
+    for axx, l in zip(ax.flat, 'abcd'):
+        letter(axx, l)
+    fig.subplots_adjust(hspace=0.30, wspace=0.34)
+    return save(fig, 'figS6_composition', keep)
+
+
+
+
+def figureS7(keep=False):
+    e = pd.read_csv('out/results_R11_epr_comparison.csv')
+    fig, ax = plt.subplots(figsize=(120 * MM, 66 * MM))
+    sty = {'RJ1': (INK, '-'), 'RJZ': (ACCENT, '-'), 'R0A': (GREY, '-'), 'RDU': (GREY, (0, (3, 1.5)))}
+    lab = {'RJ1': "Guy's and St Thomas' (Oct 2023)", 'RJZ': "King's College (Oct 2023)",
+           'R0A': 'Manchester University (Sep 2022)', 'RDU': 'Frimley Health (Jun 2022)'}
+    for org in ['RJ1', 'RJZ', 'R0A', 'RDU']:
+        x = e[e.org == org].sort_values('month')
+        ax.plot(x.month, x.relative_pct, color=sty[org][0], ls=sty[org][1], lw=0.8, marker='o', ms=1.6)
+        ax.text(x.month.iloc[-1] + 0.6, x.relative_pct.iloc[-1], lab[org], color=sty[org][0], va='center', fontsize=6.5)
+    zero(ax)
+    ax.axvline(0, color=GREY, lw=0.5, ls=(0, (1.5, 1.5)))
+    ax.axvline(8, color=ACCENT, lw=0.5, ls=(0, (1.5, 1.5)))
+    ax.text(8.4, 44, 'Synnovis incident (month 8\nafter the October 2023 go-lives)', color=ACCENT, va='top', fontsize=6.5)
+    ax.set_xlim(-3, 31)
+    ax.set_ylim(-14, 46)
+    ax.set_xlabel('Months from Epic go-live')
+    ax.set_ylabel('Incomplete pathways relative to\nother providers (% change from month -1)')
+    return save(fig, 'figS7_epr_comparison', keep)
+
+
+def figureS8(keep=False):
+    m = pd.read_csv('out/results_R8_indicator_monthly.csv', parse_dates=['date'])
+    m = m[m.date >= '2024-01-01']
+    inds = list(dict.fromkeys(m.indicator))
+    fig, ax = plt.subplots(len(inds), 2, figsize=(FULL, 26 * len(inds) * MM), sharex=True)
+    for i, ind in enumerate(inds):
+        for j, unit in enumerate(['RJ1+RJZ', 'RJ2']):
+            A = ax[i, j]
+            x = m[(m.indicator == ind) & (m.unit == unit)]
+            A.fill_between(x.date, x.comp_p2_5, x.comp_p97_5, color=FAINT, lw=0)
+            A.plot(x.date, x.change_pct, color=INK, lw=0.8)
+            zero(A); vline(A, EV_S)
+            if j == 0:
+                short = {'RTT incomplete pathways': 'RTT stock', 'RTT clock starts': 'RTT starts',
+                         'RTT admitted clock stops': 'Admitted stops', 'RTT non-admitted clock stops': 'Non-admitted stops',
+                         'Cancer FDS completions': 'FDS completions', 'Cancer FDS completions within 28 days': 'FDS within 28 days',
+                         'Urgent suspected cancer referrals': 'Urgent referrals', 'DM01 diagnostic activity': 'DM01 tests'}
+                A.set_ylabel(short.get(ind, ind), fontsize=6.5)
+            if i == 0:
+                A.text(0, 1.12, "Guy's and St Thomas' with King's College" if j == 0 else 'Lewisham and Greenwich',
+                       transform=A.transAxes, fontsize=7, color=INK)
+            years(A)
+    fig.text(0.0, 0.5, 'Change from February to May 2024 mean (%)', rotation=90, va='center', fontsize=7)
+    fig.subplots_adjust(hspace=0.35, wspace=0.25, left=0.13)
+    return save(fig, 'figS8_indicator_timing', keep)
+
+
+def figureS9(keep=False):
+    w = pd.read_csv('out/wlmds_provider.csv', parse_dates=['week_ending'])
+    w['date'] = w.week_ending.dt.to_period('M').dt.to_timestamp()
+    w = w.sort_values('week_ending').drop_duplicates(['date', 'org'], keep='first')
+    r = load_rtt()
+    r = r[r.specialty == 'all'][['date', 'Provider Org Code', 'waiting_list']].rename(columns={'Provider Org Code': 'org'})
+    k = w.merge(r, on=['date', 'org'])
+    k = k[k.waiting_list > 5000]
+    k['ratio'] = k.total_waiting_list / k.waiting_list
+    q = k.groupby('date').ratio.quantile([.1, .5, .9]).unstack()
+    fig, ax = plt.subplots(figsize=(120 * MM, 62 * MM))
+    ax.fill_between(q.index, q[0.1], q[0.9], color=FAINT, lw=0)
+    ax.plot(q.index, q[0.5], color=GREY, lw=0.6)
+    sty = {'RJ1': (INK, '-'), 'RJZ': (ACCENT, '-'), 'RJ2': (GREY, (0, (3, 1.5)))}
+    ends = []
+    for t in TREATED:
+        x = k[k.org == t].set_index('date').ratio
+        ax.plot(x.index, x, color=sty[t][0], ls=sty[t][1], lw=0.8)
+        ends.append([x.iloc[-1], t, x.index[-1]])
+    ends.sort()
+    ypos = []
+    for y, t, d in ends:
+        y = max(y, ypos[-1] + 0.015) if ypos else y
+        ypos.append(y)
+        ax.text(d + pd.Timedelta(days=20), y, NAMES[t], color=sty[t][0], va='center', fontsize=6.5)
+    ax.set_ylim(0.85, 1.15)
+    ax.set_ylabel('WLMDS waiting list / RTT incomplete pathways')
+    ax.text(q.index[0], 1.14, 'All other providers: median and 10th to 90th centile', color=GREY, va='top', fontsize=6.5)
+    years(ax)
+    return save(fig, 'figS9_wlmds_rtt', keep)
+
+
+ALL = [figure1, figure2, figure3, figureS1, figureS2, figureS3, figureS4, figureS5, figureS6, figureS7,
+       figureS8, figureS9]
 
 if __name__ == '__main__':
     for f in ALL:

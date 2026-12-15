@@ -1,0 +1,17 @@
+indicator,unit,comparators,first_month_outside,direction,months_outside_JunDec24,months_outside_total,change_JunAug24_pct,comparator_median_JunAug24_pct,change_JunAug25_pct,comparator_median_JunAug25_pct
+RTT incomplete pathways,RJ1+RJZ,121,2025-08,below,0,1,-1.9,0.1,-19.6,-1.7
+RTT incomplete pathways,RJ2,121,2025-05,below,0,2,2.8,0.1,-20.6,-1.7
+RTT clock starts,RJ1+RJZ,121,none,,0,0,-1.3,-1.4,9.8,2.1
+RTT clock starts,RJ2,121,none,,0,0,-3.1,-1.4,-11.7,2.1
+RTT admitted clock stops,RJ1+RJZ,119,none,,0,0,13.2,0.9,29.2,1.6
+RTT admitted clock stops,RJ2,119,none,,0,0,5.2,0.9,9.9,1.6
+RTT non-admitted clock stops,RJ1+RJZ,121,none,,0,0,1.6,0.0,14.4,3.3
+RTT non-admitted clock stops,RJ2,121,none,,0,0,-3.6,0.0,-6.5,3.3
+Cancer FDS completions,RJ1+RJZ,122,none,,0,0,2.8,2.1,8.0,8.4
+Cancer FDS completions,RJ2,122,none,,0,0,5.1,2.1,20.2,8.4
+Cancer FDS completions within 28 days,RJ1+RJZ,122,none,,0,0,8.6,2.2,14.2,8.1
+Cancer FDS completions within 28 days,RJ2,122,none,,0,0,-3.1,2.2,21.6,8.1
+Urgent suspected cancer referrals,RJ1+RJZ,123,none,,0,0,-0.6,1.7,5.0,8.8
+Urgent suspected cancer referrals,RJ2,123,none,,0,0,4.2,1.7,16.3,8.8
+DM01 diagnostic activity,RJ1+RJZ,141,none,,0,0,2.8,1.8,5.8,6.3
+DM01 diagnostic activity,RJ2,141,none,,0,0,-0.9,1.8,14.7,6.3

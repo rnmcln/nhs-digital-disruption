@@ -1,0 +1,7 @@
+sector,area,providers,waiting_list_base,new_rtt_periods_base,stops_admitted_base,stops_nonadmitted_base,waiting_list_change_pct,new_rtt_periods_change_pct,stops_admitted_change_pct,stops_nonadmitted_change_pct
+NHS,South East London,1,2184,656,0,434,-10.9,4.1,,9.0
+NHS,other London,25,982075,224884,29734,152057,1.0,-0.0,0.2,4.9
+NHS,rest of England,141,5911711,1323124,213989,892702,-1.5,0.0,2.4,2.2
+independent,South East London,7,5127,3290,713,2928,64.8,11.2,-4.5,32.4
+independent,other London,29,25420,7551,2473,4295,24.6,5.9,7.3,32.6
+independent,rest of England,388,352633,126026,52561,80237,0.7,4.1,-0.6,-7.3

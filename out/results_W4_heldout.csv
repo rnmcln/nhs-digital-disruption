@@ -1,0 +1,2 @@
+fit_months,held_out_months,in_sample_rmspe,held_out_rmspe,in_sample_pct,held_out_pct,held_out_gap_pct,ratio,donor_ratio_median,ratio_rank,reference_units
+37,6,345,1003,2.8,8.1,-6.2,2.91,1.67,22,114

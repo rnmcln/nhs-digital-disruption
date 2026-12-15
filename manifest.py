@@ -45,6 +45,12 @@ def build():
 if __name__ == "__main__":
     df = build()
     df.insert(0, "retrieved", dt.date.today().isoformat())
+    # keep rows for sources not re-listed here (files saved through a browser, which
+    # NHS England serves only to interactive sessions); their digests are checked by
+    # harvest.py extended
+    if os.path.exists("out/data_manifest.csv"):
+        old = pd.read_csv("out/data_manifest.csv")
+        df = pd.concat([df, old[~old.url.isin(df.url)]], ignore_index=True)
     df.to_csv("out/data_manifest.csv", index=False)
     ok = (df.status == "cached").sum()
     print(f"{len(df)} source files, {ok} cached and hashed, "

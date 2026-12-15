@@ -1,0 +1,41 @@
+unit,model,term,months,pct,lo,hi
+RJ1,"Epic break, Apr 2022 to May 2024",trend,26,-0.37,-0.45,-0.29
+RJ1,"Epic break, Apr 2022 to May 2024",level_oct23,26,32.27,24.62,40.38
+RJ1,"Epic break, Apr 2022 to May 2024",slope_oct23,26,1.52,0.33,2.73
+RJ1,"two breaks, Apr 2022 to Mar 2026",trend,48,-0.37,-0.45,-0.29
+RJ1,"two breaks, Apr 2022 to Mar 2026",level_oct23,48,32.27,24.62,40.38
+RJ1,"two breaks, Apr 2022 to Mar 2026",slope_oct23,48,1.52,0.33,2.73
+RJ1,"two breaks, Apr 2022 to Mar 2026",level_jun24,48,-4.97,-11.16,1.66
+RJ1,"two breaks, Apr 2022 to Mar 2026",slope_jun24,48,-2.3,-3.48,-1.12
+RJZ,"Epic break, Apr 2022 to May 2024",trend,26,0.04,-0.28,0.36
+RJZ,"Epic break, Apr 2022 to May 2024",level_oct23,26,17.43,9.5,25.93
+RJZ,"Epic break, Apr 2022 to May 2024",slope_oct23,26,0.18,-0.86,1.23
+RJZ,"two breaks, Apr 2022 to Mar 2026",trend,48,0.04,-0.28,0.36
+RJZ,"two breaks, Apr 2022 to Mar 2026",level_oct23,48,17.43,9.5,25.93
+RJZ,"two breaks, Apr 2022 to Mar 2026",slope_oct23,48,0.18,-0.86,1.23
+RJZ,"two breaks, Apr 2022 to Mar 2026",level_jun24,48,-8.76,-15.75,-1.19
+RJZ,"two breaks, Apr 2022 to Mar 2026",slope_jun24,48,-0.77,-1.85,0.33
+RJ2,"Epic break, Apr 2022 to May 2024",trend,26,-0.05,-0.36,0.25
+RJ2,"Epic break, Apr 2022 to May 2024",level_oct23,26,1.21,-0.8,3.27
+RJ2,"Epic break, Apr 2022 to May 2024",slope_oct23,26,-0.11,-0.51,0.3
+RJ2,"two breaks, Apr 2022 to Mar 2026",trend,48,-0.05,-0.36,0.25
+RJ2,"two breaks, Apr 2022 to Mar 2026",level_oct23,48,1.21,-0.8,3.27
+RJ2,"two breaks, Apr 2022 to Mar 2026",slope_oct23,48,-0.11,-0.51,0.3
+RJ2,"two breaks, Apr 2022 to Mar 2026",level_jun24,48,1.54,-3.93,7.33
+RJ2,"two breaks, Apr 2022 to Mar 2026",slope_jun24,48,-0.98,-1.54,-0.42
+RJ1+RJZ,"Epic break, Apr 2022 to May 2024",trend,26,-0.18,-0.36,-0.01
+RJ1+RJZ,"Epic break, Apr 2022 to May 2024",level_oct23,26,25.38,17.68,33.59
+RJ1+RJZ,"Epic break, Apr 2022 to May 2024",slope_oct23,26,0.93,-0.18,2.06
+RJ1+RJZ,"two breaks, Apr 2022 to Mar 2026",trend,48,-0.18,-0.36,-0.01
+RJ1+RJZ,"two breaks, Apr 2022 to Mar 2026",level_oct23,48,25.38,17.68,33.59
+RJ1+RJZ,"two breaks, Apr 2022 to Mar 2026",slope_oct23,48,0.93,-0.18,2.06
+RJ1+RJZ,"two breaks, Apr 2022 to Mar 2026",level_jun24,48,-6.57,-13.03,0.36
+RJ1+RJZ,"two breaks, Apr 2022 to Mar 2026",slope_jun24,48,-1.65,-2.77,-0.52
+all three,"Epic break, Apr 2022 to May 2024",trend,26,-0.15,-0.35,0.05
+all three,"Epic break, Apr 2022 to May 2024",level_oct23,26,19.01,13.32,24.98
+all three,"Epic break, Apr 2022 to May 2024",slope_oct23,26,0.69,-0.14,1.53
+all three,"two breaks, Apr 2022 to Mar 2026",trend,48,-0.15,-0.35,0.05
+all three,"two breaks, Apr 2022 to Mar 2026",level_oct23,48,19.01,13.32,24.98
+all three,"two breaks, Apr 2022 to Mar 2026",slope_oct23,48,0.69,-0.14,1.53
+all three,"two breaks, Apr 2022 to Mar 2026",level_jun24,48,-4.79,-10.23,0.97
+all three,"two breaks, Apr 2022 to Mar 2026",slope_jun24,48,-1.5,-2.36,-0.63

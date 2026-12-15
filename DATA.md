@@ -5,55 +5,57 @@
 | Collection | Publisher | Coverage | Files |
 |---|---|---|---|
 | Referral to treatment (RTT), full CSV extract | NHS England | April 2022 to March 2026 | 48 |
+| RTT, original releases later revised | NHS England | October 2023 to March 2024 | 6 |
 | Diagnostics (DM01), full extract | NHS England | April 2021 to March 2026 | 85 |
 | Cancer waiting times, provider level, annual combined CSV | NHS England | April 2022 to May 2026 | 6 |
+| Waiting List Minimum Data Set, summary workbooks | NHS England | April 2024 to September 2026 | 30 |
+| Synnovis incident weekly management information (transcribed) | NHS England London | June to September 2024 | 1 page |
 | Organisation reference data (ORD API) | NHS Organisation Data Service | retrieved December 2026 | n/a |
 
 `out/data_manifest.csv` lists every source file with URL, size and SHA-256 digest.
-NHS England revises files in place, so the digests identify the snapshot analysed.
 
-## Panel construction
+## Panels
 
-**RTT** (`harvest.py rtt_month`). One row per provider and month, from the rows for
-treatment function `C_999` (all specialties). The extract also contains one row per
-treatment function; these sum exactly to the `C_999` row, so only one set is used.
-Week-band columns are read as text and converted to numbers before summing.
+| File | Content |
+|---|---|
+| `rtt_panel_*.csv` | provider-month RTT measures from the all-specialty (`C_999`) rows |
+| `rtt_tfc_panel.csv.gz` | provider by treatment function by month: incomplete pathways (`inc`, `u18`, `o52`, `incall`, `unk`), new periods (`new`), admitted (`adm`) and non-admitted (`non`) stops, decisions to admit (`dta`) |
+| `rtt_tfc_original_release_oct23_mar24.csv.gz` | the same, from the original releases for October 2023 to March 2024 |
+| `rtt_commissioner_treated.csv` | commissioner rows for the exposed trusts and Wirral |
+| `dm01_panel_*.csv` | provider-month DM01 activity and waiting list |
+| `dm01_bytest_panel.csv.gz` | provider by test by month, including the `TOTAL` row |
+| `cwt_panel.csv` | provider-month cancer waiting times by standard and cancer type |
+| `wlmds_provider.csv` | provider waiting list from each WLMDS summary workbook |
+| `synnovis_weekly_mi.csv` | weekly postponements and pathology capacity, Synnovis incident |
 
-- `waiting_list`: incomplete pathways, sum of all week bands and the over-104-week column
-- `within_18wk`: incomplete pathways waiting up to 18 weeks
-- `over_52wk`: incomplete pathways waiting more than 52 weeks
-- `new_rtt_periods`, `stops_admitted`, `stops_nonadmitted`: `Total All` of the corresponding parts
+**RTT.** Incomplete pathways are the sum of all week bands and the over-104-week column
+(`inc`); `incall` is the `Total All` column, which adds pathways with an unknown clock
+start (`unk`). New periods and stops use `Total All`. Week-band columns are read as text
+and converted before summing.
 
-**DM01** (`harvest.py dm01_month`). Total activity, total waiting list and 13+ week waits
-per provider and month. The extract carries one row per diagnostic test and a `TOTAL`
-row; the `TOTAL` row is excluded before summing. The "-CDC" extracts contain community
-diagnostic centre sites only and do not overlap with trust rows.
+**DM01.** Activity is the sum of the 15 test rows; the `TOTAL` row is kept separately.
+The "-CDC" extracts contain community diagnostic centre sites only and do not overlap
+with trust rows. Rows with a blank provider name are kept (an earlier version dropped
+10 such provider-months). A zero month is treated as a missing return.
 
-**Cancer waiting times** (`cwt_build.py`). Provider-basis rows, Faster Diagnosis Standard
-and other standards, summed over routes. The national summary row (organisation code
-`Total`) is excluded by the three-character organisation code filter; provider totals
-sum exactly to it in every month.
+**Cancer waiting times.** Provider-basis rows summed over routes. The national summary
+row is excluded; provider totals sum exactly to it.
 
-## Checks against published figures
+**WLMDS.** Provider sheet of each summary workbook: total waiting list and pathways up
+to 18 weeks for the week reported.
 
-- RTT, March 2024: 7,568,737 incomplete pathways across providers, equal to the national
-  total in the source file; new RTT periods and completed pathways match the
-  `C_999` rows exactly.
-- RTT: for every provider-month the `C_999` incomplete total equals the sum over
-  treatment functions.
-- DM01: the `TOTAL` row equals the sum of the 15 test rows in every provider-month.
-- DM01, Wirral University Teaching Hospital: panel totals equal the sum of the
-  by-test file (`out/wirral_dm01_bytest.csv`) in all 60 months.
+## Checks
 
-## Corrections relative to earlier panel versions
+`checks.py` runs the following and writes `out/checks_report.csv`:
 
-Earlier panel versions summed the DM01 `TOTAL` row together with the test rows, which
-doubled every DM01 count, and summed RTT `C_999` rows together with treatment-function
-rows while parsing some week-band columns inconsistently, so that RTT values were
-doubled for most provider-months and single or partly counted for others. Both panels
-were rebuilt from the pinned source files (all digests verified). DM01 proportional
-results, weights, test statistics and p-values are unchanged by the DM01 correction;
-absolute DM01 counts are halved. RTT results were re-estimated on the rebuilt panel.
+- RTT `C_999` rows equal the sum of treatment-function rows for every provider, month and measure
+- week bands plus unknown clock start equal `Total All`; sub-bands never exceed the total
+- RTT incomplete pathways, March 2024: 7,568,737, the national total in the extract
+- commissioner rows sum to the provider totals
+- the analysis panel equals the `C_999` rows
+- DM01 `TOTAL` equals the sum of tests, and the provider panel equals that sum
+- manifest digests are well formed and unique, and cached files match them
+- WLMDS provider totals agree with RTT incomplete pathways (monthly median ratio within 2%)
 
 ## Licence
 

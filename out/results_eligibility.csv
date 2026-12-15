@@ -1,0 +1,12 @@
+analysis,step,n
+RTT event study,"providers in any RTT extract, Apr 2022 to Mar 2026",594
+RTT event study,with a return in all 48 months,379
+RTT event study,"median incomplete stock above 5,000",142
+RTT event study,"after excluding providers with other incidents (R1H, RHM, RRV)",138
+Wirral DM01 synthetic control,"organisations in any DM01 extract, Apr 2021 to Mar 2026",692
+Wirral DM01 synthetic control,with a return in all 60 months,340
+Wirral DM01 synthetic control,no month with zero activity,298
+Wirral DM01 synthetic control,"median activity above 2,500 tests",127
+Wirral DM01 synthetic control,donors after excluding Wirral and incident trusts,121
+Cancer FDS synthetic controls,"organisations reporting FDS pathways, Apr 2022 to May 2026",164
+Cancer FDS synthetic controls,"donors: complete series, no zero month, median above 300, no incident",113
