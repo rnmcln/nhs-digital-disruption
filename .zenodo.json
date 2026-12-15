@@ -1,7 +1,7 @@
 {
   "title": "Routine NHS indicators during two cyber disruptions: analysis code and derived panels",
   "upload_type": "software",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Analysis code and derived provider-month panels for a study of routinely published NHS England statistics around two cyber incidents (Wirral University Teaching Hospital, November 2024; Synnovis pathology partnership, June 2024). Inputs are open NHS England statistics (RTT including original releases and treatment-function detail, DM01 by test, cancer waiting times, Waiting List Minimum Data Set summaries, weekly incident management information) and NHS Organisation Data Service reference data, used under the Open Government Licence v3.0. A SHA-256 manifest pins every source file.",
   "creators": [
     {
