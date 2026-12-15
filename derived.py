@@ -36,6 +36,27 @@ def main():
     ah = d[d['Provider Org Code'] == 'RBS'].set_index('date')['diag_activity']
     rows.append(('Alder Hey DM01 Nov 2024', float(ah.loc['2024-11-01'])))
     rows.append(('Alder Hey DM01 Dec 2024', float(ah.loc['2024-12-01'])))
+    # removal of community pathways from RTT returns (February 2024): change in the
+    # 'other' treatment-function groupings (X02 to X06) from January to February 2024
+    t = pd.read_csv('out/rtt_tfc_panel.csv.gz', parse_dates=['date'])
+    x = t[t.tfc.str.startswith('X')].groupby(['org', 'date']).inc.sum()
+    for org in ['RJ1', 'RJZ', 'RJ2']:
+        rows.append((f'{org} X-grouping change Jan to Feb 2024', float(x.loc[(org, '2024-02-01')] - x.loc[(org, '2024-01-01')])))
+    mi = pd.read_csv('out/synnovis_weekly_mi.csv')
+    rows.append(('Weekly MI elective procedures postponed, sum', float(mi.elective_procedures_postponed.sum())))
+    rows.append(('Weekly MI hospital outpatient appointments postponed, sum', float(mi.hospital_outpatient_appointments_postponed.sum())))
+    ip = pd.read_csv('out/results_R10_receiving.csv').set_index(['sector', 'area'])
+    r = ip.loc[('independent', 'South East London')]
+    rows.append(('Independent sector SE London stock change (pathways)', round(r.waiting_list_base * r.waiting_list_change_pct / 100)))
+    w = pd.read_csv('out/wlmds_provider.csv', parse_dates=['week_ending'])
+    w['date'] = w.week_ending.dt.to_period('M').dt.to_timestamp()
+    w = w.sort_values('week_ending').drop_duplicates(['date', 'org'])
+    c = t[t.tfc == 'C_999'][['date', 'org', 'inc']]
+    k = w.merge(c, on=['date', 'org'])
+    k = k[k.org.isin(['RJ1', 'RJZ', 'RJ2'])]
+    ratio = k.total_waiting_list / k.inc
+    rows.append(('WLMDS/RTT ratio at exposed trusts, min', round(ratio.min(), 3)))
+    rows.append(('WLMDS/RTT ratio at exposed trusts, max', round(ratio.max(), 3)))
     out = pd.DataFrame(rows, columns=['quantity', 'value'])
     out.to_csv('out/results_derived.csv', index=False)
     return out
