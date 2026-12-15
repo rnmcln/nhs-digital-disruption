@@ -126,19 +126,26 @@ def figure1(keep=False):
     for col, lab, colour, ls in series:
         y = 100 * (sub[col] / ref[col] - 1)
         d.plot(y.index, y.values, color=colour, lw=0.7, ls=ls)
-        ends.append([lab, colour, float(y.iloc[-1])])
+        ends.append([lab, colour, ls, float(y.iloc[-1])])
     zero(d)
     vline(d, EV_W)
     d.set_xlim(pd.Timestamp('2023-11-01'), pd.Timestamp('2026-03-15'))
     d.set_ylim(-105, 55)
     d.set_ylabel('Change from reference mean (%)')
-    # end labels spaced to avoid overlap
-    ends.sort(key=lambda e: e[2])
+    # direct labels in the right margin, ordered by final value; each carries a
+    # sample of its line style so that the three grey series can be told apart
+    ends.sort(key=lambda e: e[3])
     ypos = []
-    for lab, colour, y in ends:
-        y = max(y, ypos[-1] + 11) if ypos else y
+    for lab, colour, ls, y in ends:
+        y = max(y, ypos[-1] + 13) if ypos else y
         ypos.append(y)
-        d.text(pd.Timestamp('2026-03-25'), y, lab, color=colour, va='center', fontsize=7, clip_on=False)
+    shift = max(0, ypos[-1] - 50)              # keep the stack inside the y range
+    tr = d.get_yaxis_transform()               # x in axes fraction, y in data units
+    for (lab, colour, ls, _), y in zip(ends, ypos):
+        y -= shift
+        d.plot([1.03, 1.11], [y, y], transform=tr, color=colour, lw=0.9, ls=ls, clip_on=False)
+        d.text(1.13, y, lab, transform=tr, color=INK if colour == GREY else colour,
+               va='center', fontsize=7, clip_on=False)
     years(d)
 
     for axx, l in zip(ax.flat, 'abcd'):
