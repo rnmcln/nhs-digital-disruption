@@ -1,0 +1,19 @@
+outcome,window,donors,n_ref,effect,unit,cumulative_gap,Z,p_two,pre_rmspe,pre_rmspe_pct
+waiting_list,acute Nov24-Mar25,121,113,3.01,% of synthetic,7017.7,3.87,0.3684,811.59,1.98
+waiting_list,post-acute Apr-Jul25,121,113,2.38,% of synthetic,4351.2,2.68,0.8246,811.59,1.98
+waiting_list,Nov24-Mar26,121,113,4.99,% of synthetic,38244.7,11.43,0.5088,811.59,1.98
+new_rtt_periods,acute Nov24-Mar25,121,111,-3.94,% of synthetic,-1851.2,-5.11,0.1607,162.04,1.74
+new_rtt_periods,post-acute Apr-Jul25,121,111,1.92,% of synthetic,756.4,2.33,0.5,162.04,1.74
+new_rtt_periods,Nov24-Mar26,121,111,0.85,% of synthetic,1400.4,2.1,0.6607,162.04,1.74
+stops_admitted,acute Nov24-Mar25,119,119,-21.0,% of synthetic,-1335.7,-4.03,0.5,148.16,10.38
+stops_admitted,post-acute Apr-Jul25,119,119,-16.2,% of synthetic,-920.8,-3.11,0.8667,148.16,10.38
+stops_admitted,Nov24-Mar26,119,119,-14.51,% of synthetic,-3269.9,-5.35,0.85,148.16,10.38
+stops_nonadmitted,acute Nov24-Mar25,121,113,-7.84,% of synthetic,-2466.4,-6.06,0.0702,182.05,2.86
+stops_nonadmitted,post-acute Apr-Jul25,121,113,5.08,% of synthetic,1305.0,3.58,0.4912,182.05,2.86
+stops_nonadmitted,Nov24-Mar26,121,113,3.15,% of synthetic,3467.6,4.62,0.6316,182.05,2.86
+stops_total,acute Nov24-Mar25,121,116,-10.97,% of synthetic,-4192.5,-7.31,0.0684,256.38,3.29
+stops_total,post-acute Apr-Jul25,121,116,1.8,% of synthetic,562.0,1.1,0.7863,256.38,3.29
+stops_total,Nov24-Mar26,121,116,0.32,% of synthetic,427.0,0.4,0.9915,256.38,3.29
+pct_within_18wk,acute Nov24-Mar25,121,115,-2.35,percentage points,-11.8,-9.82,0.1034,0.54,0.9
+pct_within_18wk,post-acute Apr-Jul25,121,115,0.97,percentage points,3.9,3.62,0.4828,0.54,0.9
+pct_within_18wk,Nov24-Mar26,121,115,-0.98,percentage points,-16.7,-7.58,0.7414,0.54,0.9

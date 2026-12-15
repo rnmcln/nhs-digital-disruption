@@ -1,0 +1,7 @@
+analysis,outcome,tolerance,placebo_groups,observed_pct,p_two,p_two_abs,p_one,null_median_pct,null_p2_5_pct
+B3,waiting_list,0.25,2535,-18.83,0.0016,0.0008,0.0008,-4.27,-14.96
+B3,waiting_list,0.35,9133,-18.83,0.0007,0.0008,0.0003,-3.71,-14.02
+B3,waiting_list,0.5,41803,-18.83,0.0014,0.0013,0.0007,-2.53,-13.31
+B3,new_rtt_periods,0.25,2535,-2.3,0.668,0.7524,0.6664,-4.63,-13.31
+B3,new_rtt_periods,0.35,9133,-2.3,0.9792,0.6878,0.4896,-2.17,-12.14
+B3,new_rtt_periods,0.5,41803,-2.3,0.9663,0.6809,0.5169,-2.5,-12.01

@@ -1,0 +1,14 @@
+quantity,value
+A1 pre-period mean monthly tests,12526.0
+A1 pre-RMSPE as % of pre mean,3.0
+A1 immediate gap as % of synthetic,-24.6
+A1 acute gap as % of synthetic,-17.4
+A1 post-acute gap as % of synthetic,10.3
+A1 net gap as % of synthetic,-4.9
+A1 full gap as % of synthetic,-4.2
+A1 post-acute excess as % of acute deficit,49.0
+Wirral Nov 2024 vs preceding 12-month mean (%),-29.7
+"Wirral own activity Aug25-Mar26 vs reference, min (%)",-8.0
+"Wirral own activity Aug25-Mar26 vs reference, max (%)",11.1
+Alder Hey DM01 Nov 2024,1955.0
+Alder Hey DM01 Dec 2024,1885.0

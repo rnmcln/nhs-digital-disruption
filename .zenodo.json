@@ -1,0 +1,15 @@
+{
+  "title": "Digital service disruption in routine NHS statistics: analysis code",
+  "upload_type": "software",
+  "description": "Analysis code and derived trust-month panels for a controlled case study of two cyber incidents in the English NHS (Wirral University Teaching Hospital, November 2024; Synnovis pathology partnership, June 2024). Inputs are open NHS England statistics (RTT, DM01, cancer waiting times) and NHS Organisation Data Service reference data, used under the Open Government Licence v3.0. A SHA-256 manifest pins every source file.",
+  "creators": [
+    {
+      "name": "Lawson McLean, Aaron",
+      "affiliation": "Department of Neurosurgery, Jena University Hospital, Friedrich Schiller University Jena",
+      "orcid": "0000-0001-5528-6905"
+    }
+  ],
+  "license": "MIT",
+  "keywords": ["synthetic control", "randomisation inference", "NHS", "cyber incident", "referral to treatment", "diagnostic activity"],
+  "access_right": "open"
+}

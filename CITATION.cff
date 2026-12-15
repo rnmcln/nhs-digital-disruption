@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this code or the derived panels, please cite the archived release."
+title: "Digital service disruption in routine NHS statistics: analysis code"
+type: software
+authors:
+  - family-names: "Lawson McLean"
+    given-names: "Aaron"
+    orcid: "https://orcid.org/0000-0001-5528-6905"
+    affiliation: "Department of Neurosurgery, Jena University Hospital, Friedrich Schiller University Jena"
+license: MIT
+repository-code: "https://github.com/rnmcln/nhs-digital-disruption"
+version: "1.0.0"
+date-released: "2026-12-15"
+keywords:
+  - synthetic control
+  - randomisation inference
+  - NHS
+  - cyber incident
+  - referral to treatment
+  - diagnostic activity

@@ -1,0 +1,6 @@
+variation,pct,lo,hi,p,n_placebo
+leave out RJ1,-19.4,-21.7,-17.1,,
+leave out RJZ,-18.7,-21.4,-15.9,,
+leave out RJ2,-18.3,-20.8,-15.8,,
+RJ2 alone vs matched singletons,-19.6,,,0.0455,43.0
+"first differences, 12-month bin",-0.85,,,0.5082,9133.0

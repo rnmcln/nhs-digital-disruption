@@ -1,0 +1,7 @@
+outcome,n_placebo,estimate,scale,p_two,p_two_abs,p_lower,null_median,null_p2_5,null_p97_5,trusts,months,variation
+waiting_list,9133,-19.64,%,0.0007,0.0003,0.0003,-4.63,-14.86,12.66,124,48,controls restricted to NHS trusts
+new_rtt_periods,9133,-1.95,%,0.9792,0.723,0.4896,-1.82,-11.85,12.27,124,48,controls restricted to NHS trusts
+waiting_list,9133,-18.83,%,0.0007,0.0008,0.0003,-3.71,-14.02,13.69,138,48,no October 2023 step indicator
+waiting_list,9133,-18.83,%,0.0007,0.0008,0.0003,-3.71,-14.02,13.69,138,30,pre-period from October 2023
+waiting_list,9133,1.82,%,0.8014,0.771,0.5994,0.11,-8.45,19.61,138,26,"backdated placebo exposure June 2023, 9-month bin"
+waiting_list,9133,-14.22,%,0.0072,0.0221,0.0036,-1.66,-11.54,15.63,138,48,"true exposure, 9-month bin (for comparison)"
